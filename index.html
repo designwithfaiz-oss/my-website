@@ -481,6 +481,105 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .ft .btn{color:#fff}
 @media(max-width:1099px){.svc-other ul{grid-template-columns:1fr 1fr}.faq-groups{grid-template-columns:1fr}.ft-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.svc-other{padding:22px}.svc-other ul{grid-template-columns:1fr}.ft-grid{grid-template-columns:1fr}}
+
+/* ---- phone polish ---- */
+.proof img{flex:none}
+.swipe-hint{display:none;margin:0 0 2px;font-size:14px;font-weight:700;color:var(--blue)}
+@media(max-width:700px){
+  .proof{flex-direction:column;gap:6px;padding:10px 18px;border-radius:22px;font-size:14px;line-height:1.4}
+  .proof img{height:32px}
+  .hero h1{font-size:clamp(34px,10.4vw,44px)}
+  .ln>span{text-wrap:balance}
+  .hero-sub{font-size:16.5px}
+  .hero-cta{flex-direction:column;align-items:center}
+  .hero-cta .btn{width:100%;max-width:320px}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:340px;margin-top:34px;font-size:13.5px}
+  .hero-stats li{display:flex;flex-direction:column;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 6px;line-height:1.3}
+  .hero-stats b{margin:0 0 2px;font-size:22px}
+  .sbar nav{gap:2px;padding:4px}
+  .sbar a{padding:6px 9px 6px 6px;font-size:12.5px;gap:6px}
+  .sbar a span{width:20px;height:20px;font-size:11px}
+  .h2{font-size:clamp(30px,8.4vw,38px)}
+  .big-no{font-size:48px}
+  .swipe-hint{display:block}
+  .plans,.plans[style*="--n:2"]{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:18px 20px 12px;scrollbar-width:none}
+  .plans::-webkit-scrollbar,.styles::-webkit-scrollbar,.sl-cards::-webkit-scrollbar{display:none}
+  .plans>.plan{flex:0 0 86%;scroll-snap-align:center}
+  .styles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 10px;scrollbar-width:none}
+  .styles>.sty{flex:0 0 66%;scroll-snap-align:start}
+  .sl-cards{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-18px!important;margin-right:-18px!important;padding:0 18px 10px;scrollbar-width:none}
+  .sl-card{flex:0 0 82%;scroll-snap-align:start}
+}
+@media(max-width:700px){.price div{flex-wrap:wrap;row-gap:2px}.price span{text-align:left;width:100%}}
+@media(max-width:410px){.sbar a span{display:none}.sbar a{padding:7px 10px;font-size:13px}}
+
+/* ---- client logos (like the old site) ---- */
+.logos{padding:26px 0 18px;text-align:center}
+.lg-t{margin:0 0 16px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.lg-mq{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.lg-row{display:flex;gap:16px;width:max-content;animation:slideFlat 34s linear infinite}
+.lg-mq:hover .lg-row{animation-play-state:paused}
+.lg{flex:none;display:grid;place-items:center;height:72px;padding:0 30px;background:#fff;border:1px solid var(--line);border-radius:99px;box-shadow:0 6px 18px rgba(15,58,100,.05)}
+.lg img{height:34px;width:auto;filter:grayscale(1);opacity:.75;transition:filter .3s,opacity .3s}
+.lg:hover img{filter:none;opacity:1}
+/* ---- thumbnail strip ---- */
+.strip-sec{padding:34px 0 10px}
+.strip-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:16px}
+.strip-head h2{font-size:clamp(20px,2.2vw,26px)}
+.strip-head a{font-weight:700;color:var(--blue);text-decoration:none;white-space:nowrap;font-size:15px}
+.strip{padding:6px 0}
+.row{gap:16px}
+.row.rev{animation-direction:reverse;margin-top:16px}
+.thc{position:relative;margin:0;flex:none;width:320px;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(15,58,100,.12)}
+.thc img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.thc .chip{position:absolute;left:10px;bottom:10px;font-size:12px}
+/* ---- scroll cue + back to top ---- */
+.cue{display:block;width:26px;height:40px;margin:30px auto 0;border:2px solid #b9cde2;border-radius:14px;position:relative}
+.cue span{position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--blue);animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+.totop{position:fixed;right:16px;bottom:16px;z-index:45;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;text-decoration:none;font-size:20px;font-weight:700;box-shadow:0 10px 24px rgba(11,26,43,.25);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s,transform .3s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+/* ---- swipe controls ---- */
+.swipe-ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
+.swipe-ctl[hidden]{display:none}
+.swipe-ctl button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:18px;font-weight:700;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 12px rgba(15,58,100,.08)}
+.swipe-ctl button:disabled{opacity:.35;cursor:default}
+.sw-dots{display:flex;gap:6px;align-items:center}
+.sw-dots i{display:block;width:7px;height:7px;border-radius:99px;background:#c9d8e6;transition:width .3s,background .3s}
+.sw-dots i.on{width:22px;background:var(--blue)}
+/* ---- smooth on every device ---- */
+.off,.off *{animation-play-state:paused!important}
+.mbr{display:none}
+@media(hover:none){.pk:hover,.plan:hover,.prof:hover,.rc:hover,.sty:hover,.posts img:hover,.ads img:hover{transform:none;box-shadow:none}.pk:hover:before{opacity:0}}
+@media(max-width:700px){
+  .nav{inset:0 0 auto}
+  .nav .wrap{padding:0}
+  .nav-in{border-radius:0;border:0;border-bottom:1px solid var(--line);padding:9px 14px 9px 16px;background:rgba(255,255,255,.97);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 2px 14px rgba(15,58,100,.06)}
+  .nav-in>img{height:28px}
+  .nav-in>.btn{display:none}
+  .burger{margin-left:auto}
+  .mmenu{margin:8px 12px 0}
+  .sbar{top:66px}
+  .sbar nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.97)}
+  .hero{padding:104px 0 36px}
+  .proof{background:none;border:0;box-shadow:none;padding:0;gap:12px;font-size:15px;line-height:1.5}
+  .proof img{height:46px}
+  .proof b{display:inline-block;background:var(--blue);color:#fff;border-radius:7px;padding:0 6px;line-height:1.5}
+  .mbr{display:inline}
+  .hero h1{margin-top:22px}
+  .hero-cta .btn{max-width:300px}
+  .cue{margin-top:24px}
+  .logos{padding:22px 0 10px}
+  .lg-t{font-size:11.5px;letter-spacing:.12em;padding:0 20px}
+  .lg{height:60px;padding:0 22px}
+  .lg img{height:28px}
+  .strip-sec{padding:26px 0 6px}
+  .strip-head{flex-wrap:wrap;gap:4px 12px}
+  .strip-head h2{font-size:19px}
+  .row.rev{display:none}
+  .thc{width:250px}
+  .totop{right:14px;bottom:14px}
+}
 </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Designwithfaiz", "url": "https://designwithfaiz.com", "email": "hello@designwithfaiz.com", "founder": {"@type": "Person", "name": "Faiz Ahmed"}, "address": {"@type": "PostalAddress", "addressLocality": "Jaipur", "addressCountry": "IN"}, "areaServed": "Worldwide", "description": "LinkedIn management, YouTube packaging (thumbnails and titles), video editing and social media management for founders, creators and agencies.", "sameAs": ["https://www.linkedin.com/in/faiz-ahmed-7931022b8/", "https://x.com/designwithfaiz", "https://www.behance.net/faizgraphicsdesigner"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [{"@type": "Offer", "name": "LinkedIn Profile Setup", "price": "79", "priceCurrency": "USD"}, {"@type": "Offer", "name": "LinkedIn Design Pack: 12 posts", "price": "179", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "179", "priceCurrency": "USD", "unitText": "MONTH"}}, {"@type": "Offer", "name": "LinkedIn Design Pack: 20 posts", "price": "279", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "279", "priceCurrency": "USD", "unitText": "MONTH"}}, {"@type": "Offer", "name": "LinkedIn Management: Consistent (3 posts a week)", "price": "249", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "249", "priceCurrency": "USD", "unitText": "MONTH"}}, {"@type": "Offer", "name": "LinkedIn Management: Full Feed (5 posts a week)", "price": "449", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "449", "priceCurrency": "USD", "unitText": "MONTH"}}, {"@type": "Offer", "name": "YouTube Packaging: per video (3 thumbnails + 3 titles)", "price": "39", "priceCurrency": "USD"}, {"@type": "Offer", "name": "YouTube Packaging: 4 videos a month", "price": "129", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "129", "priceCurrency": "USD", "unitText": "MONTH"}}, {"@type": "Offer", "name": "YouTube Packaging: 8 videos a month", "price": "239", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "239", "priceCurrency": "USD", "unitText": "MONTH"}}, {"@type": "Offer", "name": "Video Editing: 8 videos a month", "price": "199", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "199", "priceCurrency": "USD", "unitText": "MONTH"}}, {"@type": "Offer", "name": "Video Editing: 16 videos a month", "price": "369", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "369", "priceCurrency": "USD", "unitText": "MONTH"}}, {"@type": "Offer", "name": "Video Editing: 30 videos a month", "price": "649", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "649", "priceCurrency": "USD", "unitText": "MONTH"}}, {"@type": "Offer", "name": "Social Media Management: Starter", "price": "349", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "349", "priceCurrency": "USD", "unitText": "MONTH"}}, {"@type": "Offer", "name": "Social Media Management: Growth", "price": "599", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "599", "priceCurrency": "USD", "unitText": "MONTH"}}]}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to get on a call?", "acceptedAnswer": {"@type": "Answer", "text": "No. You fill a 2-minute form and I send the scope, timeline and price within 24 hours. A call happens only if you ask for one."}}, {"@type": "Question", "name": "What's the difference between Consistent and Full Feed?", "acceptedAnswer": {"@type": "Answer", "text": "Both include strategy, a monthly plan, writing in your voice with 3 captions to choose from on every post, design, publishing and a monthly report. Consistent ($249/month) is 3 posts a week. Full Feed ($449/month) is 5 posts a week. Commit to 3 months on either and your Profile Setup is free."}}, {"@type": "Question", "name": "How do I approve posts?", "acceptedAnswer": {"@type": "Answer", "text": "Every Friday you get a folder with next week's posts. Reply in one message with your choices or changes. If you don't reply in 48 hours, my recommended caption goes live."}}, {"@type": "Question", "name": "I already write my posts. Can you just design them?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, that's the Design Pack. Send your text any time and get the designs in 3 working days."}}, {"@type": "Question", "name": "Can I change the post types in my Design Pack?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, you can swap one type for another. The only swap not allowed is an image post for a carousel."}}, {"@type": "Question", "name": "Do you write my headline and About too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Profile Setup includes your positioning line, 3 headline options and a full About section, written from a short questionnaire. You approve the text before any design starts."}}, {"@type": "Question", "name": "What do you need from me for Profile Setup?", "acceptedAnswer": {"@type": "Answer", "text": "Answers to 8 short questions, your best photo, your brand colours or website, and a screenshot of your LinkedIn analytics so we can compare results after 30 days."}}, {"@type": "Question", "name": "Will the posts sound like me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Before the first post I study your past posts, your offer and how you talk. You also get 3 captions on every post, so you pick the one that sounds most like you."}}, {"@type": "Question", "name": "Do you reply to comments for me?", "acceptedAnswer": {"@type": "Answer", "text": "No. Replies should come from you, so your audience talks to the real person. I handle planning, writing, design and publishing."}}, {"@type": "Question", "name": "Do you work with company pages too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I run both personal profiles and company pages, including the Keys Media Consulting company page."}}, {"@type": "Question", "name": "How long does a thumbnail take?", "acceptedAnswer": {"@type": "Answer", "text": "48 hours from the brief (24 hours on monthly packs), with 2 revisions."}}, {"@type": "Question", "name": "What is ABC testing?", "acceptedAnswer": {"@type": "Answer", "text": "YouTube's Test & Compare shows 3 thumbnails to different viewers and keeps the one that gets the most watch time. I design all 3 so you test real ideas, not colour changes."}}, {"@type": "Question", "name": "Do you work with agencies?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I work with agencies on white-label projects. Tell me about your clients in the form and I'll send a quote."}}, {"@type": "Question", "name": "How do I pay?", "acceptedAnswer": {"@type": "Answer", "text": "100% upfront, by PayPal or Wise. Monthly plans are paid before each month starts. First I send you the scope in writing, and you reply \"Yes\" before you pay."}}, {"@type": "Question", "name": "What if I want a refund?", "acceptedAnswer": {"@type": "Answer", "text": "If I haven't started the work, you get a full refund. Once work has started, there's no refund, but I fix anything you're not happy with inside your 2 revision rounds."}}, {"@type": "Question", "name": "Can you run my whole YouTube channel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, tell me about it in the form. I do the full process on my own channel, SochLe: topics, scripts, titles, thumbnails, editing, descriptions and publishing. I'll reply within 24 hours with what I'd do, the timeline and the price."}}, {"@type": "Question", "name": "Do you use AI for videos?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I use it for research, drafts, images, voice and editing. I choose the topic, check the facts and approve the final cut. If you want no AI in your videos, tell me in the form."}}]}</script>
@@ -501,16 +600,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wall r" aria-hidden="true"><div class="plane" id="wr"></div></div>
   <div class="veil"></div>
   <div class="wrap hero-in">
-    <div class="proof fade"><img src="assets/home/avatars.webp" alt="Client photos" width="399" height="112"><span>Trusted by <b>27+</b> founders, creators and agencies</span></div>
+    <div class="proof fade"><img src="assets/home/avatars.webp" alt="Client photos" width="399" height="112"><span>Trusted by <b>27+</b> founders,<br class="mbr"> creators and agencies.</span></div>
     <h1><span class="ln"><span>I design what people see</span></span><span class="ln grad"><span>before they hire you.</span></span></h1>
     <p class="hero-sub fade d1">LinkedIn, YouTube thumbnails, videos and social posts for <b>founders, creators and agencies.</b> You approve. I do the work.</p>
     <div class="hero-cta fade d2"><a class="btn btn-dark" href="#contact">Start Your Project <i>→</i></a><a class="btn btn-line" href="#pick">See what I do ↓</a></div>
     <div class="tiltrow" aria-hidden="true"><div class="track" id="tilt"></div></div>
     <ul class="hero-stats fade d3" id="hstats"></ul>
+    <a class="cue fade d3" href="#pick" aria-label="Scroll down"><span></span></a>
   </div>
 </header>
 
-<div class="strip" aria-label="Thumbnails from real client channels"><div class="row" id="row1"></div></div>
+<section class="logos" aria-label="Channels and brands I've worked with"><p class="lg-t">Channels and brands I've worked with</p><div class="lg-mq"><div class="lg-row" id="lgrow"></div></div></section>
+<section class="strip-sec" aria-label="Thumbnails from real client channels"><div class="wrap strip-head"><h2>Thumbnails from real client channels</h2><a href="#thumbnails">See results ↓</a></div><div class="strip"><div class="row" id="row1"></div><div class="row rev" id="row2"></div></div></section>
 
 <section class="pick" id="pick">
   <div class="wrap center">
@@ -573,6 +674,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <button type="button" data-t="1" aria-pressed="false">"I write my posts, but designing them takes too long."<b>Design Pack →</b></button>
         <button type="button" data-t="2" aria-pressed="false">"I have no time to write or design."<b>Done-For-You Monthly →</b></button>
       </div>
+      <p class="swipe-hint">Swipe to see all plans →</p>
       <div class="plans" style="--n:3" data-plans="linkedin"></div>
     </div>
   </div>
@@ -608,6 +710,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="block up">
       <div class="block-t"><h3>Pick how often you post</h3><p>Every video gets the same package</p></div>
       <div class="gets" style="margin-bottom:22px"><span>Research on your niche</span><span>3 title options</span><span>3 thumbnails (A, B, C)</span><span>1280 × 720, checked at phone size</span><span>48 hours, 2 revisions</span><span>7-day "which one won" check</span></div>
+      <p class="swipe-hint">Swipe to see all plans →</p>
       <div class="plans" style="--n:3" data-plans="thumbnails"></div>
     </div>
   </div>
@@ -750,6 +853,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="block up">
       <div class="block-t"><h3>Monthly video packs</h3><p>Videos up to 90 seconds. Long YouTube edits: ask for a quote.</p></div>
       <div class="gets" style="margin-bottom:22px"><span>Hook in the first 3 seconds</span><span>Animated captions</span><span>Cuts and zooms</span><span>B-roll and music</span><span>9:16 and 4:5</span><span>48 hours, 2 revisions</span></div>
+      <p class="swipe-hint">Swipe to see all plans →</p>
       <div class="plans" style="--n:3" data-plans="video"></div>
     </div>
   </div>
@@ -774,6 +878,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </div>
     <div class="block up">
       <div class="block-t"><h3>Two plans</h3><p>Both include planning, design, reels, captions, posting and a monthly report</p></div>
+      <p class="swipe-hint">Swipe to see both plans →</p>
       <div class="plans" style="--n:2" data-plans="social"></div>
     </div>
   </div>
@@ -962,6 +1067,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       </div>
     </div>
   </footer>
+<a class="totop" id="totop" href="#top" aria-label="Back to top">↑</a>
 
 <script>
 /* Real content from designwithfaiz.com and 00-offers-overview.md. Prices unchanged. */
@@ -1074,7 +1180,10 @@ $('wr').innerHTML=col(posts.slice(0,4),1)+col(posts.slice(4),0);
 const mix=[posts[0],posts[4],posts[1],posts[5],posts[2],posts[6]];
 $('tilt').innerHTML=[...mix,...mix].map(s=>`<img src="${s}" alt="">`).join('');
 $('hstats').innerHTML=D.stats.map(s=>`<li>${FX.stat(s)}${esc(s.l)}</li>`).join('');
-$('row1').innerHTML=[...thumbs,...thumbs].map(s=>`<img src="${s}" alt="" loading="lazy">`).join('');
+const thc=r=>`<figure class="thc"><img src="${r.img}" alt="${esc(r.t)}" loading="lazy" width="640" height="360"><span class="chip">${esc(r.v)} views · ${esc(r.x)}</span></figure>`;
+const R8=D.results;$('row1').innerHTML=[...R8,...R8].map(thc).join('');$('row2').innerHTML=[...R8,...R8].reverse().map(thc).join('');
+const logos=[['kraken-media','Kraken Media',570],['keys-media','Keys Media',749],['why-funny','Why Funny',603],['bb-malloy','BB Malloy',498]];
+$('lgrow').innerHTML=[...logos,...logos,...logos,...logos].map(l=>`<div class="lg"><img src="assets/clients/${l[0]}.webp" alt="${l[1]}" width="${l[2]}" height="120" loading="lazy"></div>`).join('');
 $('feedwrap').innerHTML=[0,1,2].map(c=>{const l=[posts[c],posts[c+3],posts[(c+5)%8]];return `<div class="feedcol"><div>${[...l,...l].map(s=>`<img src="${s}" alt="">`).join('')}</div></div>`}).join('');
 $('posts').innerHTML=posts.slice(0,4).map(s=>`<img src="${s}" alt="LinkedIn post design" loading="lazy">`).join('');
 $('results').innerHTML=D.results.slice(0,6).map(r=>`<div class="rc"><div class="im"><img src="${r.img}" alt="" loading="lazy"></div><div class="t"><h4>${esc(r.t)}</h4><div class="m"><b>${esc(r.v)} <small>views</small></b><span class="chip">${esc(r.x)}</span></div></div></div>`).join('');
@@ -1112,7 +1221,7 @@ const lp=[...document.querySelectorAll('[data-plans=linkedin] .plan')];
 document.querySelectorAll('.chooser button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.chooser button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   const t=lp[+b.dataset.t];lp.forEach(p=>p.classList.remove('flash'));t.classList.add('flash');
-  t.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'});
+  t.scrollIntoView({behavior:rm?'auto':'smooth',block:'center',inline:'center'});
 }));
 
 /* steps */
@@ -1123,7 +1232,7 @@ requestAnimationFrame(()=>document.body.classList.add('ready'));
 FX.reveal('.up');FX.count('.cnt');
 document.querySelectorAll('.pk').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px');}));
 const figs=[...document.querySelectorAll('#abc figure')];let k=0;
-if(!rm)setInterval(()=>{k=(k+1)%3;figs.forEach((f,i)=>f.className='p'+((i-k+3)%3));},2000);
+if(!rm)setInterval(()=>{if(document.hidden||document.querySelector('.pick-grid.off'))return;k=(k+1)%3;figs.forEach((f,i)=>f.className='p'+((i-k+3)%3));},2000);
 const ba=$('ba'),bi=ba.querySelector('input');bi.addEventListener('input',()=>ba.style.setProperty('--p',bi.value+'%'));
 
 /* 3D walls lean toward the mouse */
@@ -1140,9 +1249,23 @@ function frame(){
   links.forEach(a=>{const on=a.dataset.s===cur;if(on&&!a.classList.contains('on')){const n=a.parentElement;n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;}a.classList.toggle('on',on);});
   const sr=stepsEl.getBoundingClientRect(),sp=Math.min(1,Math.max(0,(vh*.55-sr.top)/sr.height));fill.style.height=(sp*(sr.height-16))+'px';
   st.forEach(s=>{const r=s.getBoundingClientRect();s.classList.toggle('on',rm||(r.top<vh*.6&&r.bottom>vh*.3));});
-  requestAnimationFrame(frame);
+  tt.classList.toggle('show',scrollY>vh*1.5);
 }
-requestAnimationFrame(frame);
+const tt=$('totop');let tick=0;const onS=()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;frame();});};
+addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);frame();
+/* pause animations that are off screen (smooth on old phones) */
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'100px'});document.querySelectorAll('.hero,.logos,.strip,.pick-grid').forEach(el=>io.observe(el));}
+/* swipe rows on phones: arrows + dots so people know to swipe */
+document.querySelectorAll('.plans,.profiles,.posts,.results,.ads,.styles,.sl-cards').forEach(el=>{
+  const items=[...el.children];if(items.length<2)return;
+  const ctl=document.createElement('div');ctl.className='swipe-ctl';ctl.hidden=true;
+  ctl.innerHTML='<button type="button" class="swp" aria-label="Previous">←</button><div class="sw-dots">'+items.map(()=>'<i></i>').join('')+'</div><button type="button" class="swn" aria-label="Next">→</button>';
+  el.after(ctl);const dots=[...ctl.querySelectorAll('i')],pv=ctl.querySelector('.swp'),nx=ctl.querySelector('.swn');
+  const step=()=>items[1].offsetLeft-items[0].offsetLeft||el.clientWidth;
+  pv.onclick=()=>el.scrollBy({left:-step(),behavior:rm?'auto':'smooth'});nx.onclick=()=>el.scrollBy({left:step(),behavior:rm?'auto':'smooth'});
+  let t=0;const upd=()=>{t=0;const max=el.scrollWidth-el.clientWidth;ctl.hidden=max<8;const i=Math.min(items.length-1,Math.round(el.scrollLeft/step()));dots.forEach((d,k)=>d.classList.toggle('on',k===i));pv.disabled=el.scrollLeft<6;nx.disabled=el.scrollLeft>max-6;};
+  el.addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(upd);},{passive:true});addEventListener('resize',upd);upd();
+});
 }
 </script>
 <script>
