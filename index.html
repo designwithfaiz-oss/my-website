@@ -580,6 +580,57 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .thc{width:250px}
   .totop{right:14px;bottom:14px}
 }
+
+/* ---- logos inside the hero, thumbnails in one panel ---- */
+.hero-logos{margin:46px auto 0;max-width:860px}
+.hero-logos .lg-t{margin-bottom:14px}
+.tband{padding:36px 0 10px}
+.tb-in{display:grid;grid-template-columns:.85fr 1.15fr;grid-template-rows:100%;gap:30px;align-items:center;background:var(--navy);color:#fff;border-radius:30px;padding-left:44px;overflow:hidden;height:440px}
+.tb-txt{padding:40px 0}
+.tag.dk{background:rgba(160,206,247,.14);color:var(--sky);border-color:rgba(160,206,247,.25)}
+.tb-txt h2{font-size:clamp(28px,3vw,40px);margin:14px 0 10px}
+.tb-txt p{color:#c2d4e6;margin:0;font-size:16.5px}
+.tb-nums{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 24px}
+.tb-nums span{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 14px;font-size:14px;color:#c2d4e6}
+.tb-nums b{display:block;font:800 26px/1.1 "Bricolage Grotesque",sans-serif;color:#fff}
+.tb-txt .btn{background:var(--sky);color:var(--navy);box-shadow:none}.tb-txt .btn i{background:var(--navy);color:#fff}
+.tb-cols{height:100%;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-right:24px;-webkit-mask:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
+.tbc{display:flex;flex-direction:column;gap:14px;animation:colUp 40s linear infinite}
+.tbc.dn{animation-direction:reverse}
+.tbc img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.tb-row{display:none}
+/* ---- phone/tablet hero: a 3D deck of real posts that flips by itself ---- */
+.deck{display:none;position:relative;width:min(60vw,240px);aspect-ratio:4/5;margin:42px auto 18px;perspective:900px}
+.deck img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px;box-shadow:0 18px 40px rgba(15,58,100,.22);transition:transform .9s var(--ease),opacity .9s var(--ease)}
+.deck .k0{transform:translate3d(0,0,0);z-index:4}
+.deck .k1{transform:translate3d(28%,5%,-90px) rotate(7deg);z-index:3}
+.deck .k2{transform:translate3d(-28%,5%,-90px) rotate(-7deg);z-index:2}
+.deck .k3{transform:translate3d(0,9%,-170px) scale(.92);z-index:1;opacity:.55}
+.deck .kx{transform:translate3d(0,-34%,60px) rotateX(28deg) scale(.92);opacity:0;z-index:5}
+@media(max-width:1099px){.deck{display:block}.tiltrow{display:none!important}.tb-in{height:400px;padding-left:32px}}
+/* ---- swipe dots only (no arrows) ---- */
+.sw-dots{gap:2px}
+.sw-dots button{width:22px;height:22px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;transition:width .3s}
+.sw-dots button:before{content:"";display:block;width:7px;height:7px;border-radius:99px;background:#c9d8e6;transition:width .3s,background .3s}
+.sw-dots button.on{width:30px}.sw-dots button.on:before{width:22px;background:var(--blue)}
+/* ---- sticky bar: progress through the current service ---- */
+.sbar a{position:relative;overflow:hidden}
+.sbar a:after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:3px;border-radius:3px;background:var(--sky);transform-origin:0 50%;transform:scaleX(var(--p,0));opacity:0;transition:opacity .3s}
+.sbar a.on:after{opacity:1}
+.sbar nav.bump{animation:bump .5s var(--ease)}
+@keyframes bump{0%,100%{transform:scale(1)}40%{transform:scale(1.05)}}
+@media(max-width:700px){
+  .hero-logos{margin-top:34px}
+  .tband{padding:26px 0 6px}
+  .tb-in{grid-template-columns:1fr;grid-template-rows:none;height:auto;padding:26px 0 22px;gap:18px;border-radius:24px}
+  .tb-txt{padding:0 22px}
+  .tb-txt h2{font-size:26px}
+  .tb-nums{margin:18px 0 20px}
+  .tb-cols{display:none}
+  .tb-row{display:block;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .tb-row .row{animation:slideFlat 44s linear infinite}
+  .tb-row .thc{width:230px;box-shadow:none}
+}
 </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Designwithfaiz", "url": "https://designwithfaiz.com", "email": "hello@designwithfaiz.com", "founder": {"@type": "Person", "name": "Faiz Ahmed"}, "address": {"@type": "PostalAddress", "addressLocality": "Jaipur", "addressCountry": "IN"}, "areaServed": "Worldwide", "description": "LinkedIn management, YouTube packaging (thumbnails and titles), video editing and social media management for founders, creators and agencies.", "sameAs": ["https://www.linkedin.com/in/faiz-ahmed-7931022b8/", "https://x.com/designwithfaiz", "https://www.behance.net/faizgraphicsdesigner"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [{"@type": "Offer", "name": "LinkedIn Profile Setup", "price": "79", "priceCurrency": "USD"}, {"@type": "Offer", "name": "LinkedIn Design Pack: 12 posts", "price": "179", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "179", "priceCurrency": "USD", "unitText": "MONTH"}}, {"@type": "Offer", "name": "LinkedIn Design Pack: 20 posts", "price": "279", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "279", "priceCurrency": "USD", "unitText": "MONTH"}}, {"@type": "Offer", "name": "LinkedIn Management: Consistent (3 posts a week)", "price": "249", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "249", "priceCurrency": "USD", "unitText": "MONTH"}}, {"@type": "Offer", "name": "LinkedIn Management: Full Feed (5 posts a week)", "price": "449", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "449", "priceCurrency": "USD", "unitText": "MONTH"}}, {"@type": "Offer", "name": "YouTube Packaging: per video (3 thumbnails + 3 titles)", "price": "39", "priceCurrency": "USD"}, {"@type": "Offer", "name": "YouTube Packaging: 4 videos a month", "price": "129", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "129", "priceCurrency": "USD", "unitText": "MONTH"}}, {"@type": "Offer", "name": "YouTube Packaging: 8 videos a month", "price": "239", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "239", "priceCurrency": "USD", "unitText": "MONTH"}}, {"@type": "Offer", "name": "Video Editing: 8 videos a month", "price": "199", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "199", "priceCurrency": "USD", "unitText": "MONTH"}}, {"@type": "Offer", "name": "Video Editing: 16 videos a month", "price": "369", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "369", "priceCurrency": "USD", "unitText": "MONTH"}}, {"@type": "Offer", "name": "Video Editing: 30 videos a month", "price": "649", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "649", "priceCurrency": "USD", "unitText": "MONTH"}}, {"@type": "Offer", "name": "Social Media Management: Starter", "price": "349", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "349", "priceCurrency": "USD", "unitText": "MONTH"}}, {"@type": "Offer", "name": "Social Media Management: Growth", "price": "599", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "599", "priceCurrency": "USD", "unitText": "MONTH"}}]}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to get on a call?", "acceptedAnswer": {"@type": "Answer", "text": "No. You fill a 2-minute form and I send the scope, timeline and price within 24 hours. A call happens only if you ask for one."}}, {"@type": "Question", "name": "What's the difference between Consistent and Full Feed?", "acceptedAnswer": {"@type": "Answer", "text": "Both include strategy, a monthly plan, writing in your voice with 3 captions to choose from on every post, design, publishing and a monthly report. Consistent ($249/month) is 3 posts a week. Full Feed ($449/month) is 5 posts a week. Commit to 3 months on either and your Profile Setup is free."}}, {"@type": "Question", "name": "How do I approve posts?", "acceptedAnswer": {"@type": "Answer", "text": "Every Friday you get a folder with next week's posts. Reply in one message with your choices or changes. If you don't reply in 48 hours, my recommended caption goes live."}}, {"@type": "Question", "name": "I already write my posts. Can you just design them?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, that's the Design Pack. Send your text any time and get the designs in 3 working days."}}, {"@type": "Question", "name": "Can I change the post types in my Design Pack?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, you can swap one type for another. The only swap not allowed is an image post for a carousel."}}, {"@type": "Question", "name": "Do you write my headline and About too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Profile Setup includes your positioning line, 3 headline options and a full About section, written from a short questionnaire. You approve the text before any design starts."}}, {"@type": "Question", "name": "What do you need from me for Profile Setup?", "acceptedAnswer": {"@type": "Answer", "text": "Answers to 8 short questions, your best photo, your brand colours or website, and a screenshot of your LinkedIn analytics so we can compare results after 30 days."}}, {"@type": "Question", "name": "Will the posts sound like me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Before the first post I study your past posts, your offer and how you talk. You also get 3 captions on every post, so you pick the one that sounds most like you."}}, {"@type": "Question", "name": "Do you reply to comments for me?", "acceptedAnswer": {"@type": "Answer", "text": "No. Replies should come from you, so your audience talks to the real person. I handle planning, writing, design and publishing."}}, {"@type": "Question", "name": "Do you work with company pages too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I run both personal profiles and company pages, including the Keys Media Consulting company page."}}, {"@type": "Question", "name": "How long does a thumbnail take?", "acceptedAnswer": {"@type": "Answer", "text": "48 hours from the brief (24 hours on monthly packs), with 2 revisions."}}, {"@type": "Question", "name": "What is ABC testing?", "acceptedAnswer": {"@type": "Answer", "text": "YouTube's Test & Compare shows 3 thumbnails to different viewers and keeps the one that gets the most watch time. I design all 3 so you test real ideas, not colour changes."}}, {"@type": "Question", "name": "Do you work with agencies?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I work with agencies on white-label projects. Tell me about your clients in the form and I'll send a quote."}}, {"@type": "Question", "name": "How do I pay?", "acceptedAnswer": {"@type": "Answer", "text": "100% upfront, by PayPal or Wise. Monthly plans are paid before each month starts. First I send you the scope in writing, and you reply \"Yes\" before you pay."}}, {"@type": "Question", "name": "What if I want a refund?", "acceptedAnswer": {"@type": "Answer", "text": "If I haven't started the work, you get a full refund. Once work has started, there's no refund, but I fix anything you're not happy with inside your 2 revision rounds."}}, {"@type": "Question", "name": "Can you run my whole YouTube channel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, tell me about it in the form. I do the full process on my own channel, SochLe: topics, scripts, titles, thumbnails, editing, descriptions and publishing. I'll reply within 24 hours with what I'd do, the timeline and the price."}}, {"@type": "Question", "name": "Do you use AI for videos?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I use it for research, drafts, images, voice and editing. I choose the topic, check the facts and approve the final cut. If you want no AI in your videos, tell me in the form."}}]}</script>
@@ -604,14 +655,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <h1><span class="ln"><span>I design what people see</span></span><span class="ln grad"><span>before they hire you.</span></span></h1>
     <p class="hero-sub fade d1">LinkedIn, YouTube thumbnails, videos and social posts for <b>founders, creators and agencies.</b> You approve. I do the work.</p>
     <div class="hero-cta fade d2"><a class="btn btn-dark" href="#contact">Start Your Project <i>→</i></a><a class="btn btn-line" href="#pick">See what I do ↓</a></div>
-    <div class="tiltrow" aria-hidden="true"><div class="track" id="tilt"></div></div>
+    <div class="deck" id="deck" aria-hidden="true"></div>
     <ul class="hero-stats fade d3" id="hstats"></ul>
-    <a class="cue fade d3" href="#pick" aria-label="Scroll down"><span></span></a>
+    <div class="hero-logos fade d3"><p class="lg-t">Channels and brands I've worked with</p><div class="lg-mq"><div class="lg-row" id="lgrow"></div></div></div>
   </div>
 </header>
 
-<section class="logos" aria-label="Channels and brands I've worked with"><p class="lg-t">Channels and brands I've worked with</p><div class="lg-mq"><div class="lg-row" id="lgrow"></div></div></section>
-<section class="strip-sec" aria-label="Thumbnails from real client channels"><div class="wrap strip-head"><h2>Thumbnails from real client channels</h2><a href="#thumbnails">See results ↓</a></div><div class="strip"><div class="row" id="row1"></div><div class="row rev" id="row2"></div></div></section>
+
+<section class="tband" aria-label="Thumbnails from real client channels"><div class="wrap"><div class="tb-in"><div class="tb-txt"><span class="tag dk">YouTube thumbnails</span><h2>Thumbnails from real client channels</h2><p>Every video gets 3 thumbnails and 3 titles to test. YouTube picks the winner.</p><div class="tb-nums"><span><b>714K</b>views on one video</span><span><b>26.2x</b>best vs channel average</span></div><a class="btn btn-dark" href="#thumbnails">See results <i>↓</i></a></div><div class="tb-cols" aria-hidden="true"><div class="tbc" id="tbc1"></div><div class="tbc dn" id="tbc2"></div></div><div class="tb-row" aria-hidden="true"><div class="row" id="row1"></div></div></div></div></section>
 
 <section class="pick" id="pick">
   <div class="wrap center">
@@ -1177,11 +1228,13 @@ const posts=[1,2,3,4,5,6,7,8].map(n=>`assets/home/li-${n}.webp`);
 const col=(list,dn)=>`<div class="col${dn?' dn':''}">${[...list,...list].map(s=>`<img src="${s}" alt="">`).join('')}</div>`;
 $('wl').innerHTML=col(thumbs.slice(0,4),0)+col(thumbs.slice(4),1);
 $('wr').innerHTML=col(posts.slice(0,4),1)+col(posts.slice(4),0);
-const mix=[posts[0],posts[4],posts[1],posts[5],posts[2],posts[6]];
-$('tilt').innerHTML=[...mix,...mix].map(s=>`<img src="${s}" alt="">`).join('');
+const deck=$('deck'),dk=[posts[0],posts[4],posts[1],posts[5],posts[2]];deck.innerHTML=dk.map(s=>`<img src="${s}" alt="">`).join('');
+const dimg=[...deck.children],cls=['k0','k1','k2','k3','kx'];let order=[0,1,2,3,4];const dset=()=>order.forEach((n,pos)=>dimg[n].className=cls[pos]);dset();
+if(!rm)setInterval(()=>{if(document.hidden||!deck.offsetParent||document.querySelector('.hero.off'))return;order.push(order.shift());dset();},2800);
 $('hstats').innerHTML=D.stats.map(s=>`<li>${FX.stat(s)}${esc(s.l)}</li>`).join('');
 const thc=r=>`<figure class="thc"><img src="${r.img}" alt="${esc(r.t)}" loading="lazy" width="640" height="360"><span class="chip">${esc(r.v)} views · ${esc(r.x)}</span></figure>`;
-const R8=D.results;$('row1').innerHTML=[...R8,...R8].map(thc).join('');$('row2').innerHTML=[...R8,...R8].reverse().map(thc).join('');
+const R8=D.results;$('row1').innerHTML=[...R8,...R8].map(thc).join('');
+const tim=r=>`<img src="${r.img}" alt="" loading="lazy" width="640" height="360">`;$('tbc1').innerHTML=[...R8.slice(0,4),...R8.slice(0,4)].map(tim).join('');$('tbc2').innerHTML=[...R8.slice(4),...R8.slice(4)].map(tim).join('');
 const logos=[['kraken-media','Kraken Media',570],['keys-media','Keys Media',749],['why-funny','Why Funny',603],['bb-malloy','BB Malloy',498]];
 $('lgrow').innerHTML=[...logos,...logos,...logos,...logos].map(l=>`<div class="lg"><img src="assets/clients/${l[0]}.webp" alt="${l[1]}" width="${l[2]}" height="120" loading="lazy"></div>`).join('');
 $('feedwrap').innerHTML=[0,1,2].map(c=>{const l=[posts[c],posts[c+3],posts[(c+5)%8]];return `<div class="feedcol"><div>${[...l,...l].map(s=>`<img src="${s}" alt="">`).join('')}</div></div>`}).join('');
@@ -1241,12 +1294,13 @@ if(!rm&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{
 
 /* sticky service bar */
 const bar=$('sbar'),links=[...bar.querySelectorAll('a')],secs=[...document.querySelectorAll('[data-svc]')];
-const st=[...document.querySelectorAll('.st')],stepsEl=$('steps'),fill=$('fill');
+const st=[...document.querySelectorAll('.st')],stepsEl=$('steps'),fill=$('fill');let lastS=null;
 function frame(){
   const vh=innerHeight;let cur=null;
-  secs.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<vh*.4&&r.bottom>vh*.4)cur=s.id;});
+  let curP=0;secs.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<vh*.4&&r.bottom>vh*.4){cur=s.id;curP=Math.min(1,Math.max(0,(vh*.4-r.top)/r.height));}});
+  if(cur&&cur!==lastS){const n=bar.firstElementChild;n.classList.remove('bump');void n.offsetWidth;n.classList.add('bump');}lastS=cur;
   bar.classList.toggle('show',!!cur);
-  links.forEach(a=>{const on=a.dataset.s===cur;if(on&&!a.classList.contains('on')){const n=a.parentElement;n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;}a.classList.toggle('on',on);});
+  links.forEach(a=>{const on=a.dataset.s===cur;if(on&&!a.classList.contains('on')){const n=a.parentElement;n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;}a.classList.toggle('on',on);if(on)a.style.setProperty('--p',curP.toFixed(3));});
   const sr=stepsEl.getBoundingClientRect(),sp=Math.min(1,Math.max(0,(vh*.55-sr.top)/sr.height));fill.style.height=(sp*(sr.height-16))+'px';
   st.forEach(s=>{const r=s.getBoundingClientRect();s.classList.toggle('on',rm||(r.top<vh*.6&&r.bottom>vh*.3));});
   tt.classList.toggle('show',scrollY>vh*1.5);
@@ -1254,17 +1308,27 @@ function frame(){
 const tt=$('totop');let tick=0;const onS=()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;frame();});};
 addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);frame();
 /* pause animations that are off screen (smooth on old phones) */
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'100px'});document.querySelectorAll('.hero,.logos,.strip,.pick-grid').forEach(el=>io.observe(el));}
-/* swipe rows on phones: arrows + dots so people know to swipe */
-document.querySelectorAll('.plans,.profiles,.posts,.results,.ads,.styles,.sl-cards').forEach(el=>{
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'100px'});document.querySelectorAll('.hero,.tband,.pick-grid').forEach(el=>io.observe(el));}
+/* swipe rows on phones: work rows move by themselves, dots show where you are */
+const autoSel='.profiles,.posts,.results,.ads,.styles,.sl-cards';
+document.querySelectorAll('.plans,'+autoSel).forEach(el=>{
   const items=[...el.children];if(items.length<2)return;
+  const auto=el.matches(autoSel);
   const ctl=document.createElement('div');ctl.className='swipe-ctl';ctl.hidden=true;
-  ctl.innerHTML='<button type="button" class="swp" aria-label="Previous">←</button><div class="sw-dots">'+items.map(()=>'<i></i>').join('')+'</div><button type="button" class="swn" aria-label="Next">→</button>';
-  el.after(ctl);const dots=[...ctl.querySelectorAll('i')],pv=ctl.querySelector('.swp'),nx=ctl.querySelector('.swn');
+  ctl.innerHTML='<div class="sw-dots">'+items.map((_,k)=>'<button type="button" aria-label="Show item '+(k+1)+'"></button>').join('')+'</div>';
+  el.after(ctl);const dots=[...ctl.querySelectorAll('button')];
+  let t=0,hold=0,seen=false,idx=0;
   const step=()=>items[1].offsetLeft-items[0].offsetLeft||el.clientWidth;
-  pv.onclick=()=>el.scrollBy({left:-step(),behavior:rm?'auto':'smooth'});nx.onclick=()=>el.scrollBy({left:step(),behavior:rm?'auto':'smooth'});
-  let t=0;const upd=()=>{t=0;const max=el.scrollWidth-el.clientWidth;ctl.hidden=max<8;const i=Math.min(items.length-1,Math.round(el.scrollLeft/step()));dots.forEach((d,k)=>d.classList.toggle('on',k===i));pv.disabled=el.scrollLeft<6;nx.disabled=el.scrollLeft>max-6;};
-  el.addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(upd);},{passive:true});addEventListener('resize',upd);upd();
+  const go=i=>el.scrollTo({left:i*step(),behavior:rm?'auto':'smooth'});
+  dots.forEach((d,k)=>d.addEventListener('click',()=>{hold=Date.now();go(k);}));
+  const upd=()=>{t=0;const max=el.scrollWidth-el.clientWidth;ctl.hidden=max<8;idx=Math.min(items.length-1,Math.round(el.scrollLeft/step()));dots.forEach((d,k)=>d.classList.toggle('on',k===idx));};
+  el.addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(upd);},{passive:true});
+  ['touchstart','pointerdown','wheel'].forEach(ev=>el.addEventListener(ev,()=>{hold=Date.now();},{passive:true}));
+  addEventListener('resize',upd);upd();
+  if(auto&&!rm){
+    if('IntersectionObserver' in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting;},{threshold:.5}).observe(el);
+    setInterval(()=>{const max=el.scrollWidth-el.clientWidth;if(max<8||!seen||document.hidden||Date.now()-hold<6000)return;go(el.scrollLeft>=max-6?0:idx+1);},3200);
+  }
 });
 }
 </script>
